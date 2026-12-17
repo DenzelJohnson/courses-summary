@@ -1,5 +1,3 @@
-"use client";
-
 export type CourseTaskType = "Lecture" | "Assignment" | "Lab" | "Midterm" | "Exam";
 
 export type CourseTask = {

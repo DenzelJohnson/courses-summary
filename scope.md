@@ -61,6 +61,7 @@ Notes view renders its course's public, read-only Google Docs publication.
 | `src/components/2da4-tasks-table.tsx` | Render 2DA4 task table and saved checklist state | 2DA4 task rows and completion map | Checklist table UI |
 | `src/lib/all-deliverables.ts` | Select and date-sort graded task rows from the three course catalogs | Course task data and grade category policy | Combined task rows with course identity |
 | `src/components/all-deliverables-table.tsx` | Render the combined checklist and use each course's existing completion key | Combined rows and three completion maps | Combined table UI and saved course completion state |
+| `/school-deadlines.json` | Publish dated assignments, tutorials, and labs for Alfred | Shared course task catalogs and Toronto dates | Static list of task types and UTC deadlines |
 | `.github/workflows/deploy-pages.yml` | Test, export, and deploy static site | Git commit and package scripts | GitHub Pages artifact/deployment |
 
 ## 4. Databases
