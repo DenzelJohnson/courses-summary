@@ -26,6 +26,13 @@ describe("resolveSelection", () => {
       section: "syllabus",
     });
   });
+
+  it("accepts and labels the fourth Formula Sheet tab for every course", () => {
+    for (const course of ["2Z03", "2DA4", "3BB4"]) {
+      expect(resolveSelection({ course, section: "formula-sheet" })).toEqual({ course, section: "formula-sheet" });
+    }
+    expect(sectionLabels["formula-sheet"]).toBe("Formula Sheet");
+  });
 });
 
 describe("buildHref", () => {

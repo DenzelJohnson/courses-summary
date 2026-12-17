@@ -2,6 +2,14 @@
 
 _Verified: 2026-10-01 (All Deliverables published and checked live)_
 
+Local update verified 2026-12-16: all courses have a fourth Formula Sheet subtab.
+2Z03 has a saved editor with three levels of headings, formulas with live math previews,
+notes, insertion at any position, reordering, deletion, and undo. It starts with
+Laplace Transforms and the requested integral; 2DA4 and 3BB4 remain blank.
+The full suite has 85 passing tests; production export passes. Desktop rendering,
+saved nested heading restoration, blank course tabs, zero browser errors, and 390 px
+containment were checked locally. This feature is not published.
+
 Published update verified 2026-11-12: All Deliverables shows the three finals in
 chronological order: 3BB4 December 11 at 4:00 PM, 2DA4 December 14 at 7:30 PM,
 and 2Z03 December 21 at 12:30 PM. Workflow
@@ -39,7 +47,7 @@ and verified live.
 
 - Identity label: **Courses**, with no subtitle.
 - Primary tabs: 2Z03, 2DA4, 3BB4, and All Deliverables.
-- Secondary tabs for every course: Syllabus, Tasks, Notes.
+- Secondary tabs for every course: Syllabus, Tasks, Notes, Formula Sheet.
 - Default selection: 2Z03 and Syllabus.
 - 2Z03 Syllabus: saved grade calculator with Scheme I/II comparison.
 - 2Z03 Tasks: 51-row chronological schedule with a saved completion checklist.

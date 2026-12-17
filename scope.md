@@ -3,13 +3,13 @@
 > Single source of truth for this project's moving parts and dependencies. Update this file in
 > the same change that alters any item below. Mark unconfirmed dependencies `UNVERIFIED`.
 
-_Last updated: 2026-11-12 by Codex_
+_Last updated: 2026-12-16 by Codex_
 
 ## 1. Overview
 
 This repository contains a Next.js course-summary interface and its tool-neutral project memory.
 The main page exposes course navigation for 2Z03, 2DA4, and 3BB4, plus an All Deliverables tab;
-each course contains Syllabus, Tasks, and Notes. All Deliverables combines graded task rows from
+each course contains Syllabus, Tasks, Notes, and Formula Sheet. All Deliverables combines graded task rows from
 the three courses and reuses their saved checklist states. The 2Z03 Syllabus contains a persisted
 grade calculator and its Tasks view contains a fixed course schedule with saved completion states.
 The 2DA4 Syllabus contains a
@@ -29,6 +29,8 @@ Notes view renders its course's public, read-only Google Docs publication.
 
 | Module/path | Responsibility | Reads | Writes |
 |---|---|---|---|
+| src/lib/formula-sheet.ts | Define and validate versioned formula blocks and seed content | Saved sheet JSON | Heading/formula/note blocks |
+| src/components/formula-sheet.tsx | Edit, reorder, nest, delete/undo, render, and save the 2Z03 sheet | Formula blocks, KaTeX, browser storage | Sheet UI and versioned saved content |
 | `src/lib/navigation.ts` | Course/section values, validation, labels, and URLs | Search parameters | Resolved selection and link URLs |
 | `src/app/page.tsx` | Render the static route shell | Course shell | Rendered page |
 | `src/components/course-shell.tsx` | Resolve client-side URL selection and compose the page | Search parameters and navigation contract | Active header and course content |
@@ -91,6 +93,19 @@ The GitHub Actions Pages workflow runs on pushes to `master` and manual dispatch
 other project automation or scheduled task is known.
 
 ## 8. Dependency Map
+
+- Formula Sheet selection -> navigation.ts exposes formula-sheet as the fourth section.
+  CourseHeader generates links; CourseContent renders the 2Z03 editor and blank sections for
+  2DA4 and 3BB4. Existing URLs remain compatible.
+- Formula sheet storage -> the 2Z03 editor writes { version: 1, blocks } to
+  courses-summary:2z03:formula-sheet:v1. Each block has a stable ID, kind
+  (heading/formula/note), nesting level 1–3, and text. The validator restores saved content,
+  including an intentionally empty array. Existing grade and task keys are independent.
+  No server, external account, or known automation reads or writes this key.
+- Math rendering -> KaTeX (npm dependency) renders formula text with HTML plus accessible
+  MathML. Its bundled stylesheet/fonts are imported by the root layout. Untrusted commands
+  are disabled; errors render as source text. The seed uses integral limits above/below
+  the sign and a superscript exponent. All assets are included in the static export.
 
 - Course/section navigation contract -> produced by `src/lib/navigation.ts`; consumed by
   `src/app/page.tsx`, `src/components/course-shell.tsx`, `src/components/course-header.tsx`,
