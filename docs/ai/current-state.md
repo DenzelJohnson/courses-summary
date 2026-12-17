@@ -2,6 +2,12 @@
 
 _Verified: 2026-10-01 (All Deliverables published and checked live)_
 
+Published update verified 2026-12-16: the Formula Sheet omits the introductory
+tagline and routine save confirmation. Autosave and storage warnings remain available.
+All 90 tests and the production build passed. The two captions were absent on the live
+site after [GitHub Pages workflow 49963305216](https://github.com/DenzelJohnson/courses-summary/actions/runs/49963305216)
+deployed commit `7d18946`.
+
 Published update verified 2026-12-16: the 2Z03 editor supports an optional title on each
 equation. The underlined caption appears directly above the equation at a smaller size
 than the nested headings. Titles save with the equation using the existing browser key.

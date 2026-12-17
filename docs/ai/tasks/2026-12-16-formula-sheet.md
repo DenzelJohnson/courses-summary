@@ -1,6 +1,6 @@
 # Task: Editable Formula Sheet tabs
 
-- Status: ACTIVE (caption removal)
+- Status: COMPLETE
 - Date: 2026-12-16
 - Worktree: repository root
 
@@ -79,7 +79,9 @@ insertion positions for the starter sheet, and the equation title field. No rema
 
 Removed the introductory tagline and routine save confirmation shown in the user screenshot.
 Edits still save automatically. Storage warnings still appear when needed. Equation titles
-are part of the sheet content. The focused regression failed before the removal. Next,
-verify the change and publish it to GitHub Pages under the standing release instruction.
+are part of the sheet content. The focused regression failed before the removal. All
+90 tests and the production build passed afterward. Commit `7d18946` was pushed to
+master and deployed by [GitHub Pages workflow 49963305216](https://github.com/DenzelJohnson/courses-summary/actions/runs/49963305216).
+The live Formula Sheet was verified without either caption.
 
 Information only in chat: none
