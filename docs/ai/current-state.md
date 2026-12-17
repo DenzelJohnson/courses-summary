@@ -2,6 +2,14 @@
 
 _Verified: 2026-10-01 (All Deliverables published and checked live)_
 
+Local update verified 2026-12-16: the 2Z03 editor supports an optional title on each
+equation. The underlined caption appears directly above the equation at a smaller size
+than the nested headings. Titles save with the equation using the existing browser key.
+The focused tests, all 88 tests, and the static production build passed. The caption's
+style and persistence were checked in the local browser. The editor also has one add
+toolbar with a position picker for the start, end, or after any block. The updated
+suite has 89 passing tests. Publication of these follow-ups is pending.
+
 Published update verified 2026-12-16: all courses have a fourth Formula Sheet subtab.
 2Z03 has a saved editor with three levels of headings, formulas with live math previews,
 notes, insertion at any position, reordering, deletion, and undo. It starts with

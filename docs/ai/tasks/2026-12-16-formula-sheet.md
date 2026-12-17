@@ -1,6 +1,6 @@
 # Task: Editable Formula Sheet tabs
 
-- Status: COMPLETE
+- Status: ACTIVE (follow-up publication)
 - Date: 2026-12-16
 - Worktree: repository root
 
@@ -47,5 +47,30 @@ All 87 tests and the static production build passed on the combined revision.
 completed successfully. The live 2Z03 tab renders the Laplace formula with stacked integral
 limits and a superscript and opens the editor. The live 2DA4 and 3BB4 tabs are blank.
 No remaining work.
+
+## Equation title follow-up
+
+Added an optional, editable title to each equation. It renders as a small underlined
+caption directly above the math, saves with its equation, and can be cleared in the
+editor. Existing version 1 sheets load with untitled equations. The new test failed
+before implementation, then the focused tests, all 88 tests, and the static build
+passed. The local browser confirmed the 14 px underline caption sits above the
+equation and survives a reload. The follow-up is local. If publication is requested,
+stage the follow-up files and its scope hunk without staging unrelated coursework.
+
+## Editor toolbar follow-up
+
+Replaced repeated add controls with one toolbar and an Insert at picker. The picker
+defaults to the end and also supports the start and the position after any block.
+The regression tests reproduced the four duplicate rows and now verify one of each
+button and insertion at the start, between blocks, and into an empty sheet. The full
+suite (89 tests) and static build passed. The local browser verified one toolbar and
+its four position options for the two starter blocks. Publication remains pending.
+
+## Follow-up release
+
+The user authorized automatic publication of verified website updates going forward.
+Recorded the project preference in AGENTS.md. Next, verify the current changes, deploy
+the equation titles and toolbar to GitHub Pages, and check both features live.
 
 Information only in chat: none

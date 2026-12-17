@@ -5,6 +5,7 @@ export type FormulaBlock = {
   kind: "heading" | "formula" | "note";
   level: 1 | 2 | 3;
   text: string;
+  title?: string;
 };
 
 export const initialFormulaBlocks: FormulaBlock[] = [
@@ -24,6 +25,9 @@ export function parseFormulaSheet(serialized: string): FormulaBlock[] | null {
       if (!block || typeof block.id !== "string" || !block.id || ids.has(block.id) ||
         !["heading", "formula", "note"].includes(block.kind) ||
         ![1, 2, 3].includes(block.level) || typeof block.text !== "string") return null;
+      if (block.title !== undefined && (block.kind !== "formula" || typeof block.title !== "string")) {
+        return null;
+      }
       ids.add(block.id);
     }
     return value.blocks;

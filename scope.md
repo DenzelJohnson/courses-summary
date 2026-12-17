@@ -99,9 +99,12 @@ other project automation or scheduled task is known.
   2DA4 and 3BB4. Existing URLs remain compatible.
 - Formula sheet storage -> the 2Z03 editor writes { version: 1, blocks } to
   courses-summary:2z03:formula-sheet:v1. Each block has a stable ID, kind
-  (heading/formula/note), nesting level 1–3, and text. The validator restores saved content,
-  including an intentionally empty array. Existing grade and task keys are independent.
+  (heading/formula/note), nesting level 1–3, and text. Formula blocks may also store an optional
+  title, rendered as a caption above the equation. The validator restores existing blocks
+  without titles and intentionally empty sheets. Existing grade and task keys are independent.
   No server, external account, or known automation reads or writes this key.
+- Formula sheet insertion -> a single add toolbar uses the current block order and a
+  selected position (start, end, or after a block ID). The position is editor state.
 - Math rendering -> KaTeX (npm dependency) renders formula text with HTML plus accessible
   MathML. Its bundled stylesheet/fonts are imported by the root layout. Untrusted commands
   are disabled; errors render as source text. The seed uses integral limits above/below

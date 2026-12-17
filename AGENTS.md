@@ -12,6 +12,7 @@ Before substantive work, read these sources in order:
 ## Working Rules
 
 - Preserve user-authored and unrelated changes. Never use destructive Git commands without direct authorization.
+- Publish requested website changes to the existing GitHub Pages site after verification. A separate go-ahead is unnecessary. Honor explicit local-only requests and verify the live result after deploying.
 - Keep application contracts near the code that enforces them; keep cross-project state, tasks, decisions, and handoffs in `docs/ai/`.
 - Update `scope.md` in the same change as a moving part or dependency edge.
 - Write a failing automated test before production behavior, then verify the focused and full suites.

@@ -11,6 +11,7 @@ describe("formula sheet storage", () => {
       "{", '{"version":2,"blocks":[]}',
       JSON.stringify({ version: 1, blocks: [{ id: "a", kind: "heading", level: 8, text: "Bad" }] }),
       JSON.stringify({ version: 1, blocks: [initialFormulaBlocks[0], initialFormulaBlocks[0]] }),
+      JSON.stringify({ version: 1, blocks: [{ ...initialFormulaBlocks[1], title: 42 }] }),
     ]) expect(parseFormulaSheet(value)).toBeNull();
   });
 });

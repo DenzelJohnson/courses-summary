@@ -6,12 +6,19 @@ import {
   FORMULA_SHEET_STORAGE_KEY, initialFormulaBlocks, parseFormulaSheet, type FormulaBlock,
 } from "@/lib/formula-sheet";
 
-function Formula({ text }: { text: string }) {
+function Formula({ text, title }: { text: string; title?: string }) {
   const html = katex.renderToString(text, {
     displayMode: true, throwOnError: false, trust: false,
     output: "htmlAndMathml", maxSize: 20, maxExpand: 1000,
   });
-  return <div className="formula-sheet__math" dangerouslySetInnerHTML={{ __html: html }} />;
+  const caption = title?.trim();
+
+  return (
+    <figure className="formula-sheet__equation">
+      {caption && <figcaption className="formula-sheet__equation-title">{caption}</figcaption>}
+      <div className="formula-sheet__math" dangerouslySetInnerHTML={{ __html: html }} />
+    </figure>
+  );
 }
 
 export function FormulaSheet() {
@@ -20,6 +27,10 @@ export function FormulaSheet() {
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState("Saved in this browser");
   const [deleted, setDeleted] = useState<{ block: FormulaBlock; index: number } | null>(null);
+  const [insertPosition, setInsertPosition] = useState("end");
+  const anchorIndex = blocks.findIndex((block) => "after:" + block.id === insertPosition);
+  const position = insertPosition === "start" || anchorIndex >= 0 ? insertPosition : "end";
+  const insertIndex = position === "start" ? 0 : anchorIndex >= 0 ? anchorIndex + 1 : blocks.length;
 
   useEffect(() => {
     try {
@@ -66,19 +77,6 @@ export function FormulaSheet() {
     save(next);
   }
 
-  function insertButtons(index: number, inline = false) {
-    return (
-      <div className={inline ? "formula-sheet__insert" : "formula-sheet__add"}>
-        {(["heading", "formula", "note"] as const).map((kind) => (
-          <button key={kind} type="button" onClick={() => insert(kind, index)}
-            aria-label={inline ? "Insert " + kind + " after block " + index : "Add " + kind}>
-            + {kind === "heading" ? "Heading" : kind === "formula" ? "Formula" : "Note"}
-          </button>
-        ))}
-      </div>
-    );
-  }
-
   return (
     <main className="course-content" aria-label="Course content">
       <section className="formula-sheet" aria-label="2Z03 Formula Sheet">
@@ -94,12 +92,35 @@ export function FormulaSheet() {
         <p className="formula-sheet__status" role="status">{status}</p>
         {editing && (
           <div className="formula-sheet__guide">
-            Add headings, formulas, or notes anywhere. Use levels to nest content and arrows to move it.
-            Formulas use LaTeX, with a live preview below each field.
+            Use levels to nest content and arrows to move it. Formulas use LaTeX and preview as you type.
           </div>
         )}
         <div className="formula-sheet__paper">
-          {editing && blocks.length > 0 && insertButtons(0, true)}
+          {editing && (
+            <div className="formula-sheet__add" role="group" aria-label="Add content">
+              {blocks.length > 0 && (
+                <label>
+                  Insert at
+                  <select value={position} onChange={(event) => setInsertPosition(event.target.value)}>
+                    <option value="end">End of sheet</option>
+                    <option value="start">Start of sheet</option>
+                    {blocks.map((block, index) => {
+                      const kind = block.kind === "formula" ? "Equation" : block.kind === "heading" ? "Heading" : "Note";
+                      const name = block.kind === "formula" ? block.title : block.text;
+                      const label = name?.trim().replace(/\s+/g, " ") || kind;
+                      const summary = label.length > 42 ? label.slice(0, 42) + "…" : label;
+                      return <option key={block.id} value={"after:" + block.id}>
+                        After {index + 1}. {summary}
+                      </option>;
+                    })}
+                  </select>
+                </label>
+              )}
+              <button type="button" aria-label="Add heading" onClick={() => insert("heading", insertIndex)}>+ Heading</button>
+              <button type="button" aria-label="Add formula" onClick={() => insert("formula", insertIndex)}>+ Formula</button>
+              <button type="button" aria-label="Add note" onClick={() => insert("note", insertIndex)}>+ Note</button>
+            </div>
+          )}
           {blocks.length === 0 && <p className="formula-sheet__empty">
             {editing ? "Add a heading, formula, or note to begin." : "Your sheet is empty. Choose Edit sheet to start adding content."}
           </p>}
@@ -126,6 +147,16 @@ export function FormulaSheet() {
                       onClick={() => { setDeleted({ block, index }); save(blocks.filter(({ id }) => id !== block.id)); }}>Delete</button>
                   </div>
                 )}
+                {editing && block.kind === "formula" && (
+                  <label className="formula-sheet__field formula-sheet__title-field">
+                    Equation title (optional)
+                    <input
+                      aria-label={"Equation title " + (index + 1)}
+                      value={block.title ?? ""}
+                      onChange={(event) => update(block.id, { title: event.target.value || undefined })}
+                    />
+                  </label>
+                )}
                 {editing && (
                   <label className="formula-sheet__field">
                     {block.kind === "formula" ? "Formula" : block.kind === "heading" ? "Heading" : "Note"}
@@ -140,13 +171,11 @@ export function FormulaSheet() {
                   </label>
                 )}
                 {block.kind === "heading" ? <Heading>{block.text || "Untitled"}</Heading>
-                  : block.kind === "formula" ? <Formula text={block.text} />
+                  : block.kind === "formula" ? <Formula text={block.text} title={block.title} />
                   : <p className="formula-sheet__note">{block.text}</p>}
-                {editing && insertButtons(index + 1, true)}
               </div>
             );
           })}
-          {editing && insertButtons(blocks.length)}
         </div>
         {deleted && <button type="button" className="formula-sheet__undo" onClick={() => {
           const next = [...blocks];
