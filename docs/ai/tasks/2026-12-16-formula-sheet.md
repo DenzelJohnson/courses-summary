@@ -1,6 +1,6 @@
 # Task: Editable Formula Sheet tabs
 
-- Status: COMPLETE
+- Status: ACTIVE (caption removal)
 - Date: 2026-12-16
 - Worktree: repository root
 
@@ -74,5 +74,12 @@ passed before pushing commit `a9d5a34` to master. GitHub Pages
 [workflow 49955037822](https://github.com/DenzelJohnson/courses-summary/actions/runs/49955037822)
 deployed it successfully. The live editor displayed one set of add buttons, four
 insertion positions for the starter sheet, and the equation title field. No remaining work.
+
+## Caption removal
+
+Removed the introductory tagline and routine save confirmation shown in the user screenshot.
+Edits still save automatically. Storage warnings still appear when needed. Equation titles
+are part of the sheet content. The focused regression failed before the removal. Next,
+verify the change and publish it to GitHub Pages under the standing release instruction.
 
 Information only in chat: none

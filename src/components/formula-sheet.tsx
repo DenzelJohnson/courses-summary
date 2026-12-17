@@ -25,7 +25,7 @@ export function FormulaSheet() {
   const [blocks, setBlocks] = useState<FormulaBlock[]>(initialFormulaBlocks);
   const [editing, setEditing] = useState(false);
   const [ready, setReady] = useState(false);
-  const [status, setStatus] = useState("Saved in this browser");
+  const [storageWarning, setStorageWarning] = useState("");
   const [deleted, setDeleted] = useState<{ block: FormulaBlock; index: number } | null>(null);
   const [insertPosition, setInsertPosition] = useState("end");
   const anchorIndex = blocks.findIndex((block) => "after:" + block.id === insertPosition);
@@ -38,10 +38,10 @@ export function FormulaSheet() {
       if (stored !== null) {
         const parsed = parseFormulaSheet(stored);
         if (parsed !== null) setBlocks(parsed);
-        else setStatus("Saved data could not be read. The starting sheet is shown.");
+        else setStorageWarning("Saved data could not be read. The starting sheet is shown.");
       }
     } catch {
-      setStatus("Browser storage is unavailable. Changes may not survive a refresh.");
+      setStorageWarning("Browser storage is unavailable. Changes may not survive a refresh.");
     }
     setReady(true);
   }, []);
@@ -50,9 +50,9 @@ export function FormulaSheet() {
     setBlocks(next);
     try {
       localStorage.setItem(FORMULA_SHEET_STORAGE_KEY, JSON.stringify({ version: 1, blocks: next }));
-      setStatus("Saved in this browser");
+      setStorageWarning("");
     } catch {
-      setStatus("Could not save. Your changes are only available until you leave this page.");
+      setStorageWarning("Could not save. Your changes are only available until you leave this page.");
     }
   }
 
@@ -84,12 +84,11 @@ export function FormulaSheet() {
           <div>
             <p className="formula-sheet__eyebrow">2Z03 · Your reference</p>
             <h1>Formula Sheet</h1>
-            <p className="formula-sheet__description">The essentials, arranged your way.</p>
           </div>
           <button type="button" className="formula-sheet__edit" disabled={!ready}
             onClick={() => setEditing(!editing)}>{editing ? "Done editing" : "Edit sheet"}</button>
         </header>
-        <p className="formula-sheet__status" role="status">{status}</p>
+        {storageWarning && <p className="formula-sheet__status" role="status">{storageWarning}</p>}
         {editing && (
           <div className="formula-sheet__guide">
             Use levels to nest content and arrows to move it. Formulas use LaTeX and preview as you type.

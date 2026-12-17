@@ -493,11 +493,10 @@ a {
 }
 
 .formula-sheet { max-width: 68rem; margin: 0 auto; }
-.formula-sheet__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.formula-sheet__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .formula-sheet__eyebrow { color: var(--burgundy); text-transform: uppercase; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
 .formula-sheet h1 { margin: .35rem 0; font: 500 clamp(2rem, 5vw, 3.2rem)/1.1 Georgia, serif; letter-spacing: -.04em; }
-.formula-sheet__description, .formula-sheet__status { color: var(--muted); }
-.formula-sheet__status { font-size: .78rem; margin: 1.25rem 0; }
+.formula-sheet__status { color: var(--muted); font-size: .78rem; margin: 1.25rem 0; }
 .formula-sheet button { padding: .6rem .85rem; border: 1px solid var(--divider); border-radius: .5rem; background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-size: .8rem; }
 .formula-sheet button:hover { border-color: var(--burgundy); color: var(--burgundy); }
 .formula-sheet button:disabled { opacity: .4; cursor: default; }

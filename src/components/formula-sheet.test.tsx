@@ -7,6 +7,16 @@ import { FORMULA_SHEET_STORAGE_KEY } from "@/lib/formula-sheet";
 describe("FormulaSheet", () => {
   beforeEach(() => localStorage.clear());
 
+  it("omits the captions in the normal reading and editing states", () => {
+    render(<FormulaSheet />);
+    expect(screen.queryByText("The essentials, arranged your way.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Edit sheet" }));
+    fireEvent.change(screen.getByLabelText("Heading 1"), { target: { value: "My transforms" } });
+    expect(JSON.parse(localStorage.getItem(FORMULA_SHEET_STORAGE_KEY) ?? "{}").blocks[0].text)
+      .toBe("My transforms");
+    expect(screen.queryByText("Saved in this browser")).not.toBeInTheDocument();
+  });
+
   it("renders the seeded heading and mathematical limits and exponent", () => {
     const { container } = render(<FormulaSheet />);
     expect(screen.getByRole("heading", { name: "Laplace Transforms" })).toBeInTheDocument();
