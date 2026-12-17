@@ -1,6 +1,6 @@
 # Task: Editable Formula Sheet tabs
 
-- Status: ACTIVE (follow-up publication)
+- Status: COMPLETE
 - Date: 2026-12-16
 - Worktree: repository root
 
@@ -55,8 +55,7 @@ caption directly above the math, saves with its equation, and can be cleared in 
 editor. Existing version 1 sheets load with untitled equations. The new test failed
 before implementation, then the focused tests, all 88 tests, and the static build
 passed. The local browser confirmed the 14 px underline caption sits above the
-equation and survives a reload. The follow-up is local. If publication is requested,
-stage the follow-up files and its scope hunk without staging unrelated coursework.
+equation and survives a reload.
 
 ## Editor toolbar follow-up
 
@@ -65,12 +64,15 @@ defaults to the end and also supports the start and the position after any block
 The regression tests reproduced the four duplicate rows and now verify one of each
 button and insertion at the start, between blocks, and into an empty sheet. The full
 suite (89 tests) and static build passed. The local browser verified one toolbar and
-its four position options for the two starter blocks. Publication remains pending.
+its four position options for the two starter blocks.
 
 ## Follow-up release
 
 The user authorized automatic publication of verified website updates going forward.
-Recorded the project preference in AGENTS.md. Next, verify the current changes, deploy
-the equation titles and toolbar to GitHub Pages, and check both features live.
+Recorded the project preference in AGENTS.md. All 89 tests and the production export
+passed before pushing commit `a9d5a34` to master. GitHub Pages
+[workflow 49955037822](https://github.com/DenzelJohnson/courses-summary/actions/runs/49955037822)
+deployed it successfully. The live editor displayed one set of add buttons, four
+insertion positions for the starter sheet, and the equation title field. No remaining work.
 
 Information only in chat: none
