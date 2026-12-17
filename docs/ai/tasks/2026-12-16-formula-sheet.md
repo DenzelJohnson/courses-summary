@@ -1,6 +1,6 @@
 # Task: Editable Formula Sheet tabs
 
-- Status: ACTIVE (publication)
+- Status: COMPLETE
 - Date: 2026-12-16
 - Worktree: repository root
 
@@ -41,9 +41,11 @@ sheets with seed content. KaTeX ships its own local fonts with the static export
 
 ## External state and handoff
 
-Publication authorized. The local preview is
-http://127.0.0.1:3017/?course=2Z03&section=formula-sheet.
-Stage the feature and its scope changes, integrate the upstream Alfred deadline feed,
-verify the combined revision, push to GitHub Pages, and check all three live tabs.
+Published commit `dd2aa91` to `origin/master` on top of the upstream Alfred deadline feed.
+All 87 tests and the static production build passed on the combined revision.
+[GitHub Pages workflow 49952179284](https://github.com/DenzelJohnson/courses-summary/actions/runs/49952179284)
+completed successfully. The live 2Z03 tab renders the Laplace formula with stacked integral
+limits and a superscript and opens the editor. The live 2DA4 and 3BB4 tabs are blank.
+No remaining work.
 
 Information only in chat: none

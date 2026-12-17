@@ -2,13 +2,15 @@
 
 _Verified: 2026-10-01 (All Deliverables published and checked live)_
 
-Local update verified 2026-12-16: all courses have a fourth Formula Sheet subtab.
+Published update verified 2026-12-16: all courses have a fourth Formula Sheet subtab.
 2Z03 has a saved editor with three levels of headings, formulas with live math previews,
 notes, insertion at any position, reordering, deletion, and undo. It starts with
 Laplace Transforms and the requested integral; 2DA4 and 3BB4 remain blank.
-The full suite has 85 passing tests; production export passes. Desktop rendering,
-saved nested heading restoration, blank course tabs, zero browser errors, and 390 px
-containment were checked locally. This feature is not published.
+The full suite has 87 passing tests and the production export passes. Nested heading
+restoration and 390 px containment were checked locally. The 2Z03 editor and math formatting
+and the two blank tabs were checked live.
+[GitHub Pages workflow 49952179284](https://github.com/DenzelJohnson/courses-summary/actions/runs/49952179284)
+deployed commit `dd2aa91`.
 
 Published update verified 2026-11-12: All Deliverables shows the three finals in
 chronological order: 3BB4 December 11 at 4:00 PM, 2DA4 December 14 at 7:30 PM,
